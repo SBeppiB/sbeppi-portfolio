@@ -1,0 +1,29 @@
+[package]
+name = "reministudio-editor"
+version = "0.1.0"
+description = "Reministudio Editor - local portfolio editor"
+authors = ["SBeppi"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "reministudio_editor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["process", "rt-multi-thread", "macros", "time"] }
+chrono = "0.4"
+walkdir = "2"
+regex = "1"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/protocol-asset"]

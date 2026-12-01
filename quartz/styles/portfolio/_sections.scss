@@ -1,0 +1,395 @@
+// ---------------------------------------------------------------------------
+// Homepage section links, discipline pages, skills and contact.
+// ---------------------------------------------------------------------------
+
+// ---- Homepage section links -------------------------------------------------
+
+.section-links {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+}
+
+.section-links__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--sb-line);
+  border: 1px solid var(--sb-line);
+}
+
+.section-link {
+  display: grid;
+  grid-template-columns: 3rem 1fr 1.5rem;
+  gap: 1rem;
+  align-items: start;
+  min-height: 11rem;
+  padding: 1.8rem;
+  background: var(--sb-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.3s var(--sb-ease);
+
+  &:hover {
+    background: var(--sb-surface);
+    color: inherit;
+    text-decoration: none;
+
+    .section-link__arrow {
+      color: var(--sb-accent);
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &__number {
+    font-family: var(--codeFont);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--sb-accent);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  &__label {
+    font-family: var(--headerFont);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--sb-ink);
+  }
+
+  &__description {
+    max-width: 32ch;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--sb-ink-soft);
+  }
+
+  &__arrow {
+    justify-self: end;
+    color: var(--sb-ink-faint);
+    font-size: 1.2rem;
+    transition:
+      color 0.25s var(--sb-ease),
+      transform 0.25s var(--sb-ease);
+  }
+}
+
+// ---- Discipline pages -------------------------------------------------------
+
+.discipline {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+}
+
+.discipline-list {
+  border-top: 1px solid var(--sb-line);
+}
+
+.discipline-item {
+  display: grid;
+  grid-template-columns: 3rem 5.5rem 1fr 2rem;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--sb-line);
+  transition: padding-left 0.25s var(--sb-ease);
+
+  &:hover {
+    padding-left: 0.6rem;
+
+    .discipline-item__glyph {
+      color: var(--sb-accent);
+    }
+  }
+
+  &__number {
+    font-family: var(--codeFont);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--sb-ink-faint);
+  }
+
+  &__visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--sb-line);
+    background: var(--sb-surface);
+    overflow: hidden;
+    color: inherit;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      opacity: 0.85;
+    }
+
+    &:hover {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  &__glyph {
+    font-family: var(--headerFont);
+    font-size: 2.6rem;
+    font-style: italic;
+    color: var(--sb-line-strong);
+    transition: color 0.25s var(--sb-ease);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-family: var(--codeFont);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sb-ink-faint);
+
+    span:first-child {
+      color: var(--sb-accent);
+    }
+  }
+
+  &__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--sb-ink-faint);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    letter-spacing: -0.035em;
+
+    a {
+      color: var(--sb-ink);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--sb-accent);
+      }
+    }
+  }
+
+  &__description {
+    max-width: 60ch;
+    margin: 0.6rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  &__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--sb-line);
+      font-family: var(--codeFont);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      color: var(--sb-ink-faint);
+    }
+  }
+
+  &__arrow {
+    justify-self: end;
+    color: var(--sb-ink-faint);
+    font-size: 1.3rem;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sb-accent);
+    }
+  }
+}
+
+// ---- Skills -----------------------------------------------------------------
+
+.skills-showcase {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1px;
+  background: var(--sb-line);
+  border: 1px solid var(--sb-line);
+}
+
+.skill-card {
+  padding: 1.8rem;
+  background: var(--sb-bg);
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.4rem;
+  }
+
+  &__number {
+    font-family: var(--codeFont);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--sb-accent);
+  }
+
+  &__spark {
+    width: 5px;
+    height: 5px;
+    background: var(--sb-accent);
+    transform: rotate(45deg);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  &__description {
+    margin: 0.7rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  &__group {
+    margin-top: 1.4rem;
+  }
+
+  &__group-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--codeFont);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sb-ink-faint);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.28rem 0.55rem;
+      border: 1px solid var(--sb-line);
+      font-size: 0.74rem;
+      color: var(--sb-ink-soft);
+    }
+
+    &--tools li {
+      border-color: transparent;
+      background: var(--sb-surface-alt);
+      font-family: var(--codeFont);
+      font-size: 0.66rem;
+      color: var(--sb-ink-faint);
+    }
+  }
+}
+
+// ---- Contact ----------------------------------------------------------------
+
+.contact-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--sb-line);
+  border-bottom: 1px solid var(--sb-line);
+  background:
+    radial-gradient(80% 120% at 100% 0%, var(--sb-lilac-soft), transparent 65%), var(--sb-surface);
+
+  &__content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-kicker {
+    justify-content: center;
+  }
+
+  .section-lede {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__email {
+    margin: 1.6rem 0 0;
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--sb-ink-faint);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6rem;
+    margin-top: 2.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--sb-line);
+
+    a {
+      font-family: var(--codeFont);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sb-ink-soft);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--sb-accent);
+      }
+    }
+  }
+
+  .text-link--large {
+    margin-top: 2.2rem;
+    font-size: 1.2rem;
+  }
+}
+
+// ---- Responsive -------------------------------------------------------------
+
+@media (max-width: 700px) {
+  .section-links__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-link {
+    min-height: 8.5rem;
+  }
+
+  .discipline-item {
+    grid-template-columns: 2rem 1fr 1.5rem;
+    gap: 0.9rem;
+
+    &__visual {
+      display: none;
+    }
+  }
+}

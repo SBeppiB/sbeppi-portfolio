@@ -1,0 +1,317 @@
+// ---------------------------------------------------------------------------
+// Editorial hero — oversized serif type against a quiet specimen frame.
+// ---------------------------------------------------------------------------
+
+@use "sass:math";
+
+.hero {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 7vw, 6rem);
+  isolation: isolate;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__index {
+  margin: 0 0 2.2rem;
+  font-family: var(--codeFont);
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sb-ink-faint);
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--codeFont);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sb-accent);
+}
+
+.hero__eyebrow-rule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--sb-accent);
+}
+
+.hero__title {
+  margin: 0;
+  line-height: 0.92;
+
+  &-small {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--sb-ink-faint);
+  }
+}
+
+.hero__name {
+  display: block;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  color: var(--sb-ink);
+}
+
+.hero__roles {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 1.6rem 0 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.02em;
+  color: var(--sb-ink);
+}
+
+.hero__roles-static {
+  font-style: italic;
+  color: var(--sb-ink-soft);
+}
+
+.hero__roles-rotator {
+  position: relative;
+  display: inline-block;
+  width: 14ch;
+  height: 1.25em;
+  vertical-align: bottom;
+  overflow: hidden;
+}
+
+.hero__role {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  white-space: nowrap;
+  font-style: italic;
+  color: var(--sb-accent);
+  opacity: 0;
+  animation-timing-function: var(--sb-ease);
+  animation-iteration-count: infinite;
+
+  &.is-static {
+    position: static;
+    opacity: 1;
+    animation: none;
+  }
+}
+
+.hero__summary {
+  max-width: 50ch;
+  margin: 1.6rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.85;
+  color: var(--sb-ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 2.4rem;
+}
+
+// ---- Specimen frame ---------------------------------------------------------
+
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero__frame {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--sb-line-strong);
+  background:
+    linear-gradient(160deg, rgba(185, 163, 255, 0.05), transparent 55%), var(--sb-surface);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--sb-line);
+    pointer-events: none;
+  }
+
+  &::after {
+    inset: 22px;
+    border-color: transparent;
+    border-top-color: var(--sb-line);
+    border-bottom-color: var(--sb-line);
+  }
+}
+
+.hero__frame-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--sb-accent);
+  border-style: solid;
+
+  &--tl {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+  &--tr {
+    top: -1px;
+    right: -1px;
+    border-width: 1px 1px 0 0;
+  }
+  &--bl {
+    bottom: -1px;
+    left: -1px;
+    border-width: 0 0 1px 1px;
+  }
+  &--br {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+  }
+}
+
+.hero__frame-mark {
+  font-family: var(--headerFont);
+  font-size: clamp(6rem, 16vw, 10rem);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: var(--sb-ink);
+  opacity: 0.92;
+}
+
+.hero__frame-vertical {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  font-family: var(--codeFont);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sb-ink-faint);
+}
+
+.hero__frame-index {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.2rem;
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--sb-ink-faint);
+}
+
+.hero__caption {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--codeFont);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sb-ink-faint);
+}
+
+.hero__caption-rule {
+  width: 2.2rem;
+  height: 1px;
+  background: var(--sb-line-strong);
+}
+
+// ---- Keyframes --------------------------------------------------------------
+
+// One keyframe set per possible role count. Each role is visible for roughly
+// 1/n of the cycle, with a short gap before the next role fades in.
+@for $n from 2 through 8 {
+  $window: math.div(100%, $n);
+
+  @keyframes sb-role-#{$n} {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    2% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #{$window - 3%} {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #{$window} {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+}
+
+// ---- Responsive -------------------------------------------------------------
+
+@media (max-width: 940px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero__aside {
+    order: -1;
+  }
+
+  .hero__frame {
+    max-width: 220px;
+  }
+
+  .hero__summary {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .hero__actions {
+    gap: 1.1rem;
+  }
+
+  .hero__frame {
+    display: none;
+  }
+}

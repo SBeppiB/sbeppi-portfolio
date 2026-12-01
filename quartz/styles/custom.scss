@@ -1,0 +1,14 @@
+// ---------------------------------------------------------------------------
+// SBeppi portfolio — custom visual layer
+//
+// Quartz bundles this file *unlayered*, after `@layer quartz-base`, so these
+// rules take precedence over core component styles without having to fight
+// specificity. Keep all visual design in the partials below.
+// ---------------------------------------------------------------------------
+
+@use "./portfolio/tokens";
+@use "./portfolio/base";
+@use "./portfolio/nav";
+@use "./portfolio/hero";
+@use "./portfolio/projects";
+@use "./portfolio/sections";

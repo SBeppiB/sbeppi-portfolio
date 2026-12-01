@@ -1,0 +1,59 @@
+// ---------------------------------------------------------------------------
+// Editorial design tokens.
+// Dark is the default canvas. Light values only apply when the visitor
+// explicitly toggles the theme. Plain CSS custom properties keep this simple.
+// ---------------------------------------------------------------------------
+
+:root {
+  // Requested brand accents, retained as the source palette.
+  --sb-brand-purple: #4c00ff;
+  --sb-brand-gold: #ffd700;
+  --sb-brand-cyan: #00ffe0;
+
+  // Dark canvas (default).
+  --sb-bg: #0b0912;
+  --sb-bg-deep: #06050b;
+  --sb-surface: #120f1e;
+  --sb-surface-alt: #19142a;
+  --sb-line: rgba(232, 224, 255, 0.12);
+  --sb-line-strong: rgba(232, 224, 255, 0.24);
+  --sb-ink: #f5f1ea;
+  --sb-ink-soft: #bab3c8;
+  --sb-ink-faint: #857e98;
+
+  // Editorial accents — softened versions of the brand palette.
+  --sb-gold: #d9bd78;
+  --sb-gold-bright: #f0d68f;
+  --sb-lilac: #b9a3ff;
+  --sb-teal: #79e0d0;
+  --sb-accent: #d9bd78;
+  --sb-accent-soft: rgba(217, 189, 120, 0.1);
+  --sb-lilac-soft: rgba(185, 163, 255, 0.1);
+
+  // Shape & rhythm.
+  --sb-nav-height: 4.4rem;
+  --sb-gutter: clamp(1.25rem, 6vw, 6rem);
+  --sb-max: 1240px;
+  --sb-measure: 62ch;
+  --sb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root[saved-theme="light"] {
+  --sb-bg: #f6f3ee;
+  --sb-bg-deep: #ece7de;
+  --sb-surface: #ffffff;
+  --sb-surface-alt: #f1ece3;
+  --sb-line: rgba(30, 20, 50, 0.14);
+  --sb-line-strong: rgba(30, 20, 50, 0.28);
+  --sb-ink: #1c1726;
+  --sb-ink-soft: #554c63;
+  --sb-ink-faint: #837a8f;
+
+  --sb-gold: #8a6a1f;
+  --sb-gold-bright: #6f5314;
+  --sb-lilac: #5b3fd6;
+  --sb-teal: #14776a;
+  --sb-accent: #8a6a1f;
+  --sb-accent-soft: rgba(138, 106, 31, 0.09);
+  --sb-lilac-soft: rgba(91, 63, 214, 0.08);
+}
