@@ -1,0 +1,4 @@
+[submodule "content/Reminisu"]
+	path = content/Reminisu
+	url = https://github.com/SBeppiB/Reminisu.git
+	branch = main

@@ -1,0 +1,75 @@
+name: Sync Reminisu
+
+# Reminisu is an independent, private repository checked out as a submodule at
+# content/Reminisu. This workflow moves the submodule pointer to the latest
+# commit on Reminisu's `main` branch. The resulting push triggers the normal
+# Cloudflare Workers Builds deployment.
+#
+# Required repository secret: REMINISU_READ_TOKEN
+#   Fine-grained GitHub token, read-only "Contents" access to SBeppiB/Reminisu.
+on:
+  schedule:
+    # Every 6 hours. Adjust if you prefer a different update cadence.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [reminisu-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-reminisu
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Check for Reminisu read token
+        env:
+          REMINISU_READ_TOKEN: ${{ secrets.REMINISU_READ_TOKEN }}
+        run: |
+          if [ -z "$REMINISU_READ_TOKEN" ]; then
+            echo "::error::REMINISU_READ_TOKEN is not configured. Add a fine-grained token with read-only access to SBeppiB/Reminisu as a repository secret."
+            exit 1
+          fi
+
+      - name: Configure submodule access
+        env:
+          REMINISU_READ_TOKEN: ${{ secrets.REMINISU_READ_TOKEN }}
+        run: |
+          git submodule sync --recursive
+          git config --local submodule.content/Reminisu.url \
+            "https://x-access-token:${REMINISU_READ_TOKEN}@github.com/SBeppiB/Reminisu.git"
+
+      - name: Checkout Reminisu submodule
+        run: git submodule update --init --recursive
+
+      - name: Move to latest Reminisu main
+        run: |
+          git -C content/Reminisu fetch origin main
+          git -C content/Reminisu checkout --detach origin/main
+
+      - name: Record updated submodule pointer
+        id: update
+        run: |
+          if git diff --quiet -- content/Reminisu; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Reminisu is already at the latest main commit."
+            exit 0
+          fi
+
+          sha="$(git -C content/Reminisu rev-parse --short HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/Reminisu
+          git commit -m "chore: update Reminisu to ${sha}"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"

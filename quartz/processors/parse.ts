@@ -117,8 +117,12 @@ export function createFileParser(ctx: BuildCtx, fps: FilePath[]) {
         const perf = new PerfTimer()
         const file = await readContentFile(fp)
 
-        // strip leading and trailing whitespace
-        file.value = file.value.toString().trim()
+        // Strip leading and trailing whitespace, but never promote a later `---`
+        // (a Markdown thematic break) into frontmatter: only a file whose first
+        // character is the fence can have frontmatter.
+        const rawSource = file.value.toString()
+        const startsWithFence = /^(?:\uFEFF)?(?:---|\+\+\+)/.test(rawSource)
+        file.value = startsWithFence ? rawSource.trim() : rawSource.trimEnd()
 
         // Text -> Text transforms
         for (const plugin of cfg.plugins.transformers.filter((p) => p.textTransform)) {

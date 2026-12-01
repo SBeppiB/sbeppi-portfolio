@@ -58,6 +58,11 @@ configuration:
   contentIndex:
     enableSiteMap: true
     enableRSS: true
+  # Reminisu includes large source files (PSD/KRA, ~390 MB) that must stay in
+  # its own repository but cannot be published through Cloudflare Workers,
+  # which rejects individual static assets above 25 MiB. Copy only assets that
+  # a published page actually references.
+  publishAssets: "referenced"
 
 plugins:
   # ---- Content processing ---------------------------------------------------
