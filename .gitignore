@@ -12,6 +12,7 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
+editor/src-tauri/target/
 build.log
 # Local working copy of the Reminisu repository. The published content lives in
 # the content/Reminisu git submodule, which is tracked by .gitmodules.
